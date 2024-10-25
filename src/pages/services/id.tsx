@@ -1,7 +1,7 @@
 import dayjs from "dayjs"
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { ChevronsDown, ChevronsRight, RefreshCw } from "react-feather"
-import { ServicePlayer } from "../../components/services/ServicePlayer"
+import { CommentPlayer } from "../../components/common/CommentPlayer"
 import { Loading } from "../../components/global/Loading"
 import { NotFound } from "../../components/global/NotFound"
 import { CommentList } from "../../components/services/CommentList"
@@ -126,13 +126,20 @@ export const ServiceIdPage: React.FC<{ id: string }> = ({ id }) => {
   if (!services || !programs) return <Loading />
   if (!service) return <NotFound />
 
+  const qualities = (["1080p", "720p", "360p"] as const).map((quality) => ({
+    name: quality,
+    url: saya.getServiceHlsUrl(service.id, quality),
+  }))
+
   return (
     <div className="md:container mx-auto md:mt-8 md:px-2">
       <div className="flex flex-col md:flex-row items-start justify-around">
         <div className="w-full md:w-2/3" ref={playerContainerRef}>
-          <ServicePlayer
-            service={service}
+          <CommentPlayer
+            qualities={qualities}
             comment={comment}
+            isLive={true}
+            isAutoPlay={true}
             reloadRequest={reloadRequest}
           />
         </div>

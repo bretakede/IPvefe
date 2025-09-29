@@ -186,7 +186,7 @@ export const CommentPlayer: React.VFC<{
         </div>
       )}
       {(!hlsUrl || isLoading) && (
-        <div className="absolute left-0 top-0 h-full w-full flex items-center justify-center">
+        <div className="absolute left-0 top-0 h-full w-full flex items-center justify-center pointer-events-none">
           <Spinner size="xl" color="gray.100" speed="1s" />
         </div>
       )}

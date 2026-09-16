@@ -1,4 +1,4 @@
-# psychd
+# mnist
 
 鋭意開発中
 

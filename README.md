@@ -1,4 +1,4 @@
-# mnist
+# OPTPiX
 
 鋭意開発中
 
